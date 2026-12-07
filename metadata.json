@@ -1,0 +1,8 @@
+{
+  "name": "FEXO – Men's Fashion & Lifestyle",
+  "description": "FEXO – Redefining Modern Men's Style. Exclusively curated men's clothing, footwear, watches, accessories, grooming, and performance essentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

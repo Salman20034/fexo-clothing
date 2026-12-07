@@ -125,7 +125,13 @@ export const AdminPage: React.FC = () => {
       setPasscode('');
       showToast(configured ? 'Signed in as Super Admin' : 'Admin passcode set up and signed in');
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Authentication failed', 'error');
+      const msg = err instanceof Error ? err.message : 'Authentication failed';
+      if (msg.toLowerCase().includes('not been set up')) {
+        setConfigured(false);
+        showToast('No admin passcode configured yet. Enter a 6+ character passcode to set it up.', 'info');
+      } else {
+        showToast(msg, 'error');
+      }
     } finally {
       setAuthBusy(false);
     }
